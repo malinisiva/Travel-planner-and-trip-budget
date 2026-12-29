@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderWise | Travel Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGATION-->
+
+<header class="navbar">
+    <a href="#" class="logo" data-page="home">✈ WanderWise</a>
+
+    <nav>
+        <a href="#" class="nav-link active" data-page="home">Home</a>
+        <a href="#" class="nav-link" data-page="destinations">Destinations</a>
+        <a href="#" class="nav-link" data-page="planner">Plan Trip</a>
+        <a href="#" class="nav-link" data-page="mytrips">My Trips</a>
+        <a href="documentation.pdf" target="_blank" rel="noopener">Document</a>
+    </nav>
+
+    <a href="#" class="nav-btn" data-page="planner">Plan Now</a>
+</header>
+
+
+<!-- HOME SECTION -->
+<section class="hero page-view active" id="home">
+    <div class="hero-content">
+        <span class="tag">EXPLORE THE WORLD</span>
+
+        <h1>Discover Your Next
+            <span>Adventure</span>
+        </h1>
+
+        <p>
+            Explore beautiful destinations, plan your journey
+            and manage your travel budget in one place.
+        </p>
+
+        <a href="#" class="primary-btn" data-page="destinations">
+        Start Planning →
+        </a>
+    </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section page-view" id="destinations">
+    <div class="section-heading">
+    <span>EXPLORE THE WORLD</span>
+    <h2>Where Do You Want To Go?</h2>
+    <p>Search for any destination in the world.</p>
+    </div>
+
+<div class="destination-search">
+    <input
+        type="text"
+        id="searchDestination"
+        placeholder="Search any city or country..."
+        autocomplete="off"
+    >
+
+    <button id="searchBtn" type="button">Search</button>
+</div>
+
+<p class="search-hint">
+    Examples: Ooty, Paris, London, Niagara Falls
+</p>
+
+
+
+        
+</section>
+
+
+<!-- SEARCH RESULTS PAGE -->
+<section class="section page-view" id="searchResults">
+
+    <button onclick="showPage('destinations')">
+        ← Back to Destinations
+    </button>
+
+    <div class="section-heading">
+        <h2>Search Results</h2>
+        <p>Choose your travel destination.</p>
+    </div>
+
+    <div id="destinationResults" class="destination-grid">
+    </div>
+
+    <p id="searchMessage"></p>
+
+</section>
+
+
+<!-- TRIP PLANNER -->
+ <section class="planner-section page-view" id="planner">
+
+    <div class="section-heading">
+        <span>PLAN YOUR JOURNEY</span>
+        <h2>Create Your Trip</h2>
+        <p>Enter your details and calculate your travel expenses.</p>
+    </div>
+
+    <div class="planner-container">
+
+        <form id="tripForm">
+
+            <h3>✈ Travel Details</h3>
+
+            <label>Destination</label>
+            <input type="text" id="destination"
+                   placeholder="Enter your destination" required>
+
+            <div class="form-row">
+                <div>
+                    <label>Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div>
+                    <label>End Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+            </div>
+
+            <label>Number of Travellers</label>
+            <input type="number" id="travellers"
+                   min="1" value="1" required>
+
+            <h3>💰 Trip Expenses (₹)</h3>
+
+            <label>Transport Cost</label>
+            <input type="number" id="transport" min="0" value="0">
+
+            <label>Hotel / Accommodation Cost</label>
+            <input type="number" id="hotel" min="0" value="0">
+
+            <label>Food Expenses</label>
+            <input type="number" id="food" min="0" value="0">
+
+            <label>Shopping and Other Expenses</label>
+            <input type="number" id="other" min="0" value="0">
+
+            <label>Your Total Budget (₹)</label>
+            <input type="number" id="budget" min="0"
+                   placeholder="Enter your budget" required>
+
+            <button type="button" class="calculate-btn"
+                    id="calculateBtn">
+                Calculate My Budget
+            </button>
+
+            <button type="submit" class="save-btn">
+                Save My Trip
+            </button>
+
+        </form>
+
+        <!-- BUDGET RESULT -->
+        <div class="budget-result">
+
+            <h3>📊 Your Trip Summary</h3>
+
+            <p class="result-label">Total Trip Expenses</p>
+            <h1 id="total">₹0</h1>
+
+            <div class="result-item">
+                <span>Transport</span>
+                <strong id="transportResult">₹0</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Hotel</span>
+                <strong id="hotelResult">₹0</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Food</span>
+                <strong id="foodResult">₹0</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Other</span>
+                <strong id="otherResult">₹0</strong>
+            </div>
+
+            <hr>
+
+            <div class="result-item">
+                <span>Your Budget</span>
+                <strong id="budgetResult">₹0</strong>
+            </div>
+
+            <div class="remaining-box">
+                <p id="remainingLabel">Remaining Budget</p>
+                <h2 id="remaining">₹0</h2>
+                <p id="budgetMessage">Enter your expenses to begin!</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SAVED TRIPS -->
+<section class="section page-view" id="mytrips">
+
+    <div class="section-heading">
+        <span>YOUR JOURNEY</span>
+        <h2>My Saved Trips</h2>
+        <p>Your saved travel plans will appear here.</p>
+    </div>
+
+    <div id="savedTrips" class="saved-trips">
+        <p class="empty-message">No trips saved yet. Start planning!</p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>✈ WanderWise</h2>
+    <p>Plan Smart. Travel More. Explore the World.</p>
+    <p>© 2026 WanderWise. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
